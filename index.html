@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Natan Figueredo | Perfil Profissional</title>
+    
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        /* Reset e Base */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f7f9;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Canvas de Fundo (Conexões Tecnológicas) */
+        #bgCanvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            opacity: 0.8;
+        }
+
+        /* Botão de Áudio Discreto */
+        #music-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        #music-control:hover { background-color: rgba(255, 255, 255, 0.4); }
+
+        /* Card Principal */
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            width: 90%;
+            max-width: 400px;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .profile-pic {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #1a2a6c;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            color: #1a2a6c;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        /* Vídeo Empresarial */
+        .video-container {
+            width: 100%;
+            max-width: 220px;
+            aspect-ratio: 9/16;
+            margin: 0 auto 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid #ddd;
+        }
+        .video-container iframe { width: 100%; height: 100%; border: none; }
+
+        /* Links Estilo Botton */
+        .links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .link-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            gap: 10px;
+        }
+
+        .link-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .youtube { background-color: #cc181e; }
+        .instagram { background-color: #3f729b; }
+        .tiktok { background-color: #010101; }
+
+        #youtube-audio-player { display: none; }
+    </style>
+</head>
+<body>
+
+    <canvas id="bgCanvas"></canvas>
+
+    <button id="music-control" onclick="toggleMusic()">
+        <i id="music-icon" class="fa-solid fa-play"></i>
+    </button>
+
+    <div id="youtube-audio-player"></div>
+
+    <div class="container">
+        <img src="https://i.ibb.co/fV9Spf2M/Screenshot-20260514-160803-Instagram.jpg" alt="Natan Figueredo" class="profile-pic">
+        
+        <h1>Natan Figueredo</h1>
+        <p class="subtitle">Conecte-se comigo nas redes sociais</p>
+
+        <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/gKSNLkIWOnU" title="Destaque" allowfullscreen></iframe>
+        </div>
+
+        <div class="links-container">
+            <a href="https://youtube.com/@natanfigueredoofficial" class="link-button youtube" target="_blank">
+                <i class="fa-brands fa-youtube"></i> YOUTUBE
+            </a>
+            <a href="https://www.instagram.com/natanfigueredoff" class="link-button instagram" target="_blank">
+                <i class="fa-brands fa-instagram"></i> INSTAGRAM
+            </a>
+            <a href="https://www.tiktok.com/@natanfigueredoff2" class="link-button tiktok" target="_blank">
+                <i class="fa-brands fa-tiktok"></i> TIKTOK
+            </a>
+        </div>
+    </div>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script>
+        // Lógica da Música (Mantida)
+        let player;
+        let isPlaying = false;
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('youtube-audio-player', {
+                height: '0', width: '0', videoId: 'K4DyBUG242c',
+                playerVars: { 'autoplay': 0 },
+                events: { 'onReady': () => console.log("Áudio pronto") }
+            });
+        }
+        function toggleMusic() {
+            const icon = document.getElementById('music-icon');
+            if (!isPlaying) {
+                player.playVideo();
+                icon.classList.replace('fa-play', 'fa-pause');
+            } else {
+                player.pauseVideo();
+                icon.classList.replace('fa-pause', 'fa-play');
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // Fundo de Partículas (Substitui as patinhas por algo profissional)
+        const canvas = document.getElementById('bgCanvas');
+        const ctx = canvas.getContext('2d');
+        let dots = [];
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        for(let i=0; i<50; i++) {
+            dots.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                vx: (Math.random() - 0.5) * 0.5,
+                vy: (Math.random() - 0.5) * 0.5
+            });
+        }
+
+        function draw() {
+            ctx.clearRect(0,0,canvas.width, canvas.height);
+            ctx.fillStyle = "rgba(255,255,255,0.3)";
+            dots.forEach(dot => {
+                ctx.beginPath();
+                ctx.arc(dot.x, dot.y, 2, 0, Math.PI*2);
+                ctx.fill();
+                dot.x += dot.vx;
+                dot.y += dot.vy;
+                if(dot.x < 0 || dot.x > canvas.width) dot.vx *= -1;
+                if(dot.y < 0 || dot.y > canvas.height) dot.vy *= -1;
+            });
+            requestAnimationFrame(draw);
+        }
+        draw();
+    </script>
+</body>
+</html>
